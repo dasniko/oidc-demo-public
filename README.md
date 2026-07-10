@@ -1,6 +1,6 @@
 # OIDC Demo App
 
-Shows the decoded access token and ID token payloads for the currently logged-in user, obtained via Keycloak.
+Shows the decoded access token and ID token payloads, and the UserInfo response, for the currently logged-in user, obtained via Keycloak.
 
 Example Docker Compose entry:
 ```yaml
