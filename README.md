@@ -14,3 +14,5 @@ services:
     ports:
       - "8080:80"
 ```
+
+If the app sits behind a reverse proxy under a URL prefix (e.g. `https://example.com/oidc-demo/`) and you're not sure whether that proxy strips the prefix before forwarding, set `BASE_PATH` (e.g. `BASE_PATH: /oidc-demo`). The container then answers at both `/` and the prefix at once, so it works either way.
