@@ -20,7 +20,7 @@ const userInfoEl = document.getElementById('userInfo');
 async function render(authenticated) {
   usernameEl.hidden = !authenticated;
   usernameEl.textContent = authenticated
-    ? (keycloak.tokenParsed?.preferred_username ?? 'unknown user')
+    ? (keycloak.idTokenParsed?.preferred_username ?? 'unknown user')
     : '';
   loginBtn.hidden = authenticated;
   logoutBtn.hidden = !authenticated;
