@@ -6,14 +6,25 @@
   <title>OIDC Demo</title>
   <link rel="stylesheet" href="css/bootstrap.min.css" />
   <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Set before first paint to avoid a flash of the wrong theme.
+    (() => {
+      const mql = window.matchMedia('(prefers-color-scheme: dark)');
+      const applyTheme = () => document.documentElement.setAttribute('data-bs-theme', mql.matches ? 'dark' : 'light');
+      applyTheme();
+      mql.addEventListener('change', applyTheme);
+    })();
+  </script>
 </head>
 <body>
   <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
-    <span class="navbar-brand mb-0 h1">OIDC Demo</span>
-    <div class="d-flex align-items-center gap-3 ms-auto">
-      <span id="username" class="navbar-text text-light" hidden></span>
-      <button id="login" class="btn btn-primary" hidden>Login</button>
-      <button id="logout" class="btn btn-outline-light" hidden>Logout</button>
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">OIDC Demo</span>
+      <div class="d-flex align-items-center gap-3 ms-auto">
+        <span id="username" class="navbar-text text-light" hidden></span>
+        <button id="login" class="btn btn-primary" hidden>Login</button>
+        <button id="logout" class="btn btn-outline-light" hidden>Logout</button>
+      </div>
     </div>
   </nav>
 
