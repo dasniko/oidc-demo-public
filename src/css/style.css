@@ -3,17 +3,7 @@
   font-family: system-ui, sans-serif;
 }
 
-body {
-  display: flex;
-  justify-content: center;
-  padding: 4rem 1rem;
-}
-
-main {
-  max-width: 32rem;
-  width: 100%;
-}
-
-button {
-  margin-right: 0.5rem;
+pre {
+  white-space: pre-wrap;
+  word-break: break-all;
 }

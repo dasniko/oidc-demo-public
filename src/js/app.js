@@ -8,16 +8,28 @@ const keycloak = new Keycloak({
   clientId: env.KEYCLOAK_CLIENT_ID,
 });
 
-const statusEl = document.getElementById('status');
+const usernameEl = document.getElementById('username');
 const loginBtn = document.getElementById('login');
 const logoutBtn = document.getElementById('logout');
+const loggedOutMessage = document.getElementById('loggedOutMessage');
+const tokensEl = document.getElementById('tokens');
+const accessTokenPayloadEl = document.getElementById('accessTokenPayload');
+const idTokenPayloadEl = document.getElementById('idTokenPayload');
 
 function render(authenticated) {
-  statusEl.textContent = authenticated
-    ? `Logged in as ${keycloak.tokenParsed?.preferred_username ?? 'unknown user'}`
-    : 'Not logged in.';
+  usernameEl.hidden = !authenticated;
+  usernameEl.textContent = authenticated
+    ? (keycloak.tokenParsed?.preferred_username ?? 'unknown user')
+    : '';
   loginBtn.hidden = authenticated;
   logoutBtn.hidden = !authenticated;
+  loggedOutMessage.hidden = authenticated;
+  tokensEl.hidden = !authenticated;
+
+  if (authenticated) {
+    accessTokenPayloadEl.textContent = JSON.stringify(keycloak.tokenParsed, null, 2);
+    idTokenPayloadEl.textContent = JSON.stringify(keycloak.idTokenParsed, null, 2);
+  }
 }
 
 loginBtn.addEventListener('click', () => keycloak.login());
@@ -28,5 +40,5 @@ try {
   render(authenticated);
 } catch (error) {
   console.error('Keycloak init failed', error);
-  statusEl.textContent = 'Failed to initialize Keycloak.';
+  loggedOutMessage.textContent = 'Failed to initialize Keycloak.';
 }

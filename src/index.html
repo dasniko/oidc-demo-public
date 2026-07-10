@@ -8,11 +8,25 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <main>
-    <h1>OIDC Demo</h1>
-    <p id="status">Initializing…</p>
-    <button id="login" hidden>Login</button>
-    <button id="logout" hidden>Logout</button>
+  <nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+    <span class="navbar-brand mb-0 h1">OIDC Demo</span>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <span id="username" class="navbar-text text-light" hidden></span>
+      <button id="login" class="btn btn-primary" hidden>Login</button>
+      <button id="logout" class="btn btn-outline-light" hidden>Logout</button>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <p id="loggedOutMessage" class="text-body-secondary">Not logged in.</p>
+
+    <div id="tokens" hidden>
+      <h2 class="h5">Access Token Payload</h2>
+      <pre id="accessTokenPayload" class="bg-body-tertiary border rounded p-3"></pre>
+
+      <h2 class="h5">ID Token Payload</h2>
+      <pre id="idTokenPayload" class="bg-body-tertiary border rounded p-3"></pre>
+    </div>
   </main>
 
   <!-- Generated at container startup from env-config.template.js -->
