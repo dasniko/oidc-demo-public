@@ -1,3 +1,4 @@
+.idea
 .env
 src/env-config.js
 .claude/settings.local.json

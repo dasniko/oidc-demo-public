@@ -9,4 +9,4 @@ COPY docker/render-env-config.sh /docker-entrypoint.d/render-env-config.sh
 COPY docker/render-base-path.sh /docker-entrypoint.d/render-base-path.sh
 RUN chmod +x /docker-entrypoint.d/render-env-config.sh /docker-entrypoint.d/render-base-path.sh
 
-EXPOSE 80
+EXPOSE 8080
